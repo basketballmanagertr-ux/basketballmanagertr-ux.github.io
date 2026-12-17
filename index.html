@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketbol Menajer – Basketball Manager: Club Sim</title>
+<meta name="description" content="Basketbol Menajer: Erkek basketbol kulüp menajerlik oyunu. Kadronu kur, transfer pazarında pazarlık yap, maçları canlı izle, Avrupa kupaları ve milli takımla zirveye çık.">
+<meta name="theme-color" content="#0c101a">
+<meta property="og:title" content="Basketbol Menajer – Basketball Manager: Club Sim">
+<meta property="og:description" content="Erkek basketbol kulüp menajerlik simülasyonu. Build your squad, negotiate transfers, watch matches live.">
+<meta property="og:image" content="assets/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<style>
+  :root{--bg:#0c101a;--orange:#f97316;--orange2:#ea580c;--gold:#f5c451;--text:#e8ecf4;--muted:#9aa4b8;--card:#121826;--line:rgba(255,255,255,.08)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+  body::before{content:"";position:absolute;top:-220px;right:-260px;width:900px;height:900px;background:radial-gradient(circle,rgba(249,115,22,.38) 0%,rgba(234,88,12,.18) 35%,rgba(234,88,12,0) 68%);pointer-events:none;z-index:0}
+  body::after{content:"";position:absolute;top:1400px;left:-380px;width:800px;height:800px;background:radial-gradient(circle,rgba(249,115,22,.10) 0%,rgba(249,115,22,0) 65%);pointer-events:none;z-index:0}
+  a{color:inherit}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:relative;z-index:2}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:14px}
+  .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .lang{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .lang button.active{background:var(--orange);color:#fff;box-shadow:0 2px 10px rgba(249,115,22,.45)}
+  .lang .sep{color:rgba(255,255,255,.25);font-size:12px}
+  /* hero */
+  .hero{text-align:center;padding:48px 0 30px}
+  .hero .icon{width:150px;height:150px;border-radius:34px;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06),0 0 70px rgba(249,115,22,.25);display:block;margin:0 auto 28px}
+  h1{margin:0;font-weight:900;line-height:.95;letter-spacing:-.01em;font-size:clamp(52px,11vw,104px);text-transform:uppercase}
+  h1 .l1{display:block;color:#fff}
+  h1 .l2{display:block;color:var(--orange)}
+  .sub{margin:18px 0 0;color:var(--gold);font-weight:700;letter-spacing:.32em;font-size:clamp(13px,2.4vw,18px);text-transform:uppercase;padding-left:.32em}
+  .desc{max-width:640px;margin:22px auto 0;color:#c3cad8;font-size:clamp(16px,2.2vw,19px);line-height:1.6}
+  .stores{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+  .store{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0c101a;text-decoration:none;border-radius:14px;padding:11px 22px 11px 18px;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+  .store:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+  .store svg{width:28px;height:28px;flex:none}
+  .store .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+  .store .t small{font-size:11px;color:#4b5563;letter-spacing:.02em}
+  .store .t b{font-size:19px;font-weight:700}
+  /* screenshots */
+  section{padding:56px 0}
+  .sec-title{text-align:center;margin:0 0 8px;font-size:clamp(26px,4.5vw,38px);font-weight:800}
+  .sec-sub{text-align:center;margin:0 auto 40px;color:var(--muted);max-width:600px;line-height:1.6}
+  .shots{display:flex;gap:26px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;padding:10px 4px 26px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .shot{flex:0 0 auto;width:236px;scroll-snap-align:center;text-align:center}
+  .phone{position:relative;background:#05070c;border-radius:36px;padding:9px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 40px rgba(249,115,22,.08)}
+  .phone::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:64px;height:6px;border-radius:6px;background:#05070c;z-index:2;opacity:.0}
+  .phone img{display:block;width:100%;height:auto;border-radius:28px}
+  .shot .cap{margin-top:14px;font-weight:700;font-size:15px;color:#dfe4ee}
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .feat{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:24px 20px;transition:border-color .15s,transform .15s}
+  .feat:hover{border-color:rgba(249,115,22,.45);transform:translateY(-3px)}
+  .feat .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,rgba(249,115,22,.28),rgba(234,88,12,.12));border:1px solid rgba(249,115,22,.3);margin-bottom:16px}
+  .feat h3{margin:0 0 8px;font-size:18px}
+  .feat p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 40px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;align-items:center}
+  .foot a{color:#c3cad8;text-decoration:none}
+  .foot a:hover{color:var(--orange)}
+  .foot .links{display:flex;gap:22px;flex-wrap:wrap}
+  @media (max-width:900px){.features{grid-template-columns:repeat(2,1fr)}.shots{justify-content:flex-start}}
+  @media (max-width:520px){
+    .features{grid-template-columns:1fr}
+    .hero{padding-top:28px}
+    .hero .icon{width:124px;height:124px;border-radius:28px}
+    .brand span{font-size:12.5px}
+    .store{min-width:160px;padding:10px 16px}
+    .foot{justify-content:center;text-align:center}
+    .foot .links{justify-content:center}
+  }
+  @media (min-width:901px){.shots{overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="BM" width="34" height="34"><span>BASKETBOL MENAJER</span></a>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" class="active" aria-pressed="true">TR</button><span class="sep">|</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img class="icon" src="assets/icon.png" alt="Basketbol Menajer uygulama ikonu" width="150" height="150">
+    <h1><span class="l1" data-i18n="t1">BASKETBOL</span><span class="l2" data-i18n="t2">MENAJER</span></h1>
+    <p class="sub">BASKETBALL MANAGER: CLUB SIM</p>
+    <p class="desc" data-i18n="desc">Erkek basketbolunun kalbinde bir kulüp menajerlik oyunu. Kadronu kur, transfer pazarında pazarlık yap, maçları canlı izle; Avrupa kupaları ve milli takımla zirveye çık.</p>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.huseyin.basketbolmenajer" target="_blank" rel="noopener">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00d2ff" d="M48 28c-4 4-6 10-6 18v420c0 8 2 14 6 18l2 2 236-236v-6L50 26z"/><path fill="#ffce00" d="M364 330l-78-78v-6l78-78 2 1 93 53c26 15 26 40 0 55l-93 53z"/><path fill="#ff3a44" d="M366 329l-80-80L48 486c9 9 23 10 40 1l278-158"/><path fill="#00f076" d="M366 169L88 11C71 2 57 3 48 12l238 237z"/></svg>
+        <span class="t"><small data-i18n="getit">HEMEN İNDİR</small><b>Google Play</b></span>
+      </a>
+      <a class="store" href="https://apps.apple.com/app/id6848824002" target="_blank" rel="noopener">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#0c101a" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span class="t"><small data-i18n="downon">İndir:</small><b>App Store</b></span>
+      </a>
+    </div>
+  </div>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="shotsTitle">Oyundan kareler</h2>
+      <p class="sec-sub" data-i18n="shotsSub">9 erkek ligi, gerçekçi kulüp yapısı ve canlı maç deneyimi.</p>
+      <div class="shots">
+        <figure class="shot" style="margin:0"><div class="phone"><img src="assets/screen-home.png" alt="Ana Sayfa" loading="lazy" width="412" height="900"></div><figcaption class="cap" data-i18n="capHome">Ana Sayfa</figcaption></figure>
+        <figure class="shot" style="margin:0"><div class="phone"><img src="assets/screen-squad.png" alt="Kadro" loading="lazy" width="412" height="900"></div><figcaption class="cap" data-i18n="capSquad">Kadro ve Taktik</figcaption></figure>
+        <figure class="shot" style="margin:0"><div class="phone"><img src="assets/screen-transfer.png" alt="Transfer" loading="lazy" width="412" height="900"></div><figcaption class="cap" data-i18n="capTransfer">Transfer Pazarı</figcaption></figure>
+        <figure class="shot" style="margin:0"><div class="phone"><img src="assets/screen-league.png" alt="Lig" loading="lazy" width="412" height="900"></div><figcaption class="cap" data-i18n="capLeague">Lig Tablosu</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="padding-top:10px">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="featTitle">Özellikler</h2>
+      <p class="sec-sub" data-i18n="featSub">Kulübünü zirveye taşımak için ihtiyacın olan her şey.</p>
+      <div class="features">
+        <div class="feat"><div class="ic">🏀</div><h3 data-i18n="f1t">9 Erkek Ligi</h3><p data-i18n="f1d">Türkiye, İspanya, Yunanistan, İtalya, Almanya, Fransa, Litvanya, Adriyatik ve TBL. Yükselme ve düşme mücadelesi.</p></div>
+        <div class="feat"><div class="ic">🏆</div><h3 data-i18n="f2t">Avrupa Kupaları</h3><p data-i18n="f2d">Avrupa Ligi grupları, play-off ve Final Four ile kıtanın en büyüğü olmak için mücadele et.</p></div>
+        <div class="feat"><div class="ic">🌍</div><h3 data-i18n="f3t">Milli Takım Turnuvaları</h3><p data-i18n="f3d">Sezon sonunda milli takımını seç, FIBA Dünya Kupası gibi büyük turnuvalarda ülkeni zafere taşı.</p></div>
+        <div class="feat"><div class="ic">📊</div><h3 data-i18n="f4t">Canlı Maç Motoru</h3><p data-i18n="f4d">Maçları canlı izle, oyuncu değiştir; tempo, savunma taktiği ve dakika planıyla oyunun akışını yönet.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="links">
+      <a href="./gizlilik/" data-i18n="privacy">Gizlilik Politikası</a>
+      <a href="mailto:basketballmanagertr@gmail.com">basketballmanagertr@gmail.com</a>
+    </div>
+    <div data-i18n="copy">© 2026 Basketbol Menajer</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var I18N = {
+    tr: {
+      title: "Basketbol Menajer – Basketball Manager: Club Sim",
+      t1: "BASKETBOL", t2: "MENAJER",
+      desc: "Erkek basketbolunun kalbinde bir kulüp menajerlik oyunu. Kadronu kur, transfer pazarında pazarlık yap, maçları canlı izle; Avrupa kupaları ve milli takımla zirveye çık.",
+      getit: "HEMEN İNDİR", downon: "İndir:",
+      shotsTitle: "Oyundan kareler", shotsSub: "9 erkek ligi, gerçekçi kulüp yapısı ve canlı maç deneyimi.",
+      capHome: "Ana Sayfa", capSquad: "Kadro ve Taktik", capTransfer: "Transfer Pazarı", capLeague: "Lig Tablosu",
+      featTitle: "Özellikler", featSub: "Kulübünü zirveye taşımak için ihtiyacın olan her şey.",
+      f1t: "9 Erkek Ligi", f1d: "Türkiye, İspanya, Yunanistan, İtalya, Almanya, Fransa, Litvanya, Adriyatik ve TBL. Yükselme ve düşme mücadelesi.",
+      f2t: "Avrupa Kupaları", f2d: "Avrupa Ligi grupları, play-off ve Final Four ile kıtanın en büyüğü olmak için mücadele et.",
+      f3t: "Milli Takım Turnuvaları", f3d: "Sezon sonunda milli takımını seç, FIBA Dünya Kupası gibi büyük turnuvalarda ülkeni zafere taşı.",
+      f4t: "Canlı Maç Motoru", f4d: "Maçları canlı izle, oyuncu değiştir; tempo, savunma taktiği ve dakika planıyla oyunun akışını yönet.",
+      privacy: "Gizlilik Politikası", copy: "© 2026 Basketbol Menajer"
+    },
+    en: {
+      title: "Basketbol Menajer – Basketball Manager: Club Sim",
+      t1: "BASKETBOL", t2: "MENAJER",
+      desc: "A club management game at the heart of men's basketball. Build your squad, negotiate in the transfer market, watch matches live, and rise to the top with European cups and the national team.",
+      getit: "GET IT ON", downon: "Download on the",
+      shotsTitle: "Screenshots", shotsSub: "9 men's leagues, a realistic club structure and a live match experience.",
+      capHome: "Home", capSquad: "Squad & Tactics", capTransfer: "Transfer Market", capLeague: "League Table",
+      featTitle: "Features", featSub: "Everything you need to take your club to the top.",
+      f1t: "9 Men's Leagues", f1d: "Türkiye, Spain, Greece, Italy, Germany, France, Lithuania, the Adriatic League and the TBL, with promotion and relegation battles.",
+      f2t: "European Cups", f2d: "Fight to become the best on the continent through Euro League groups, play-offs and the Final Four.",
+      f3t: "National Team Tournaments", f3d: "Pick your national team at the end of the season and lead your country to glory in major tournaments like the FIBA World Cup.",
+      f4t: "Live Match Engine", f4d: "Watch matches live, make substitutions, and control the flow of the game with tempo, defensive tactics and a minutes plan.",
+      privacy: "Privacy Policy", copy: "© 2026 Basketbol Menajer"
+    }
+  };
+  function setLang(l){
+    if(!I18N[l]) l = "tr";
+    var d = I18N[l];
+    document.documentElement.lang = l;
+    document.title = d.title;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if(d[k] != null) el.textContent = d[k]; });
+    document.querySelectorAll(".lang button").forEach(function(b){ var on = b.getAttribute("data-lang") === l; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    try { localStorage.setItem("bm_site_lang", l); } catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); }); });
+  var saved = null; try { saved = localStorage.getItem("bm_site_lang"); } catch(e){}
+  setLang(saved || "tr");
+})();
+</script>
+</body>
+</html>
